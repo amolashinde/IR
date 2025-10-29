@@ -1,0 +1,30 @@
+# Import libraries
+import nltk
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize
+from nltk.stem import PorterStemmer
+from nltk.stem import PorterStemmer
+
+nltk.download('punkt')
+nltk.download('stopwords')
+
+# Input text
+text = "This is the first practical of Infrmation Retrieval"
+
+
+# Step 1: Tokenization
+tokens = word_tokenize(text)
+print("Original Tokens:", tokens)
+
+
+# Step 2: Stopword Removal
+stop_words = set(stopwords.words('english'))
+filtered_tokens = [word for word in tokens if word.lower() not in stop_words]
+print("\nAfter Stopword Removal:", filtered_tokens)
+
+
+
+# Step 3: Stemming
+ps = PorterStemmer()
+stemmed_tokens = [ps.stem(word) for word in filtered_tokens]
+print("\nAfter Stemming:", stemmed_tokens)
